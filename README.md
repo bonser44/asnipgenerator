@@ -1,36 +1,156 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ASN IP Blocker
 
-## Getting Started
+A modern Next.js application to retrieve IP address ranges (prefixes) from Autonomous System Numbers using the **BGPView API** (free, no API key required).
 
-First, run the development server:
+![ASN IP Blocker](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=for-the-badge&logo=typescript)
+![TailwindCSS](https://img.shields.io/badge/Tailwind-4-38bdf8?style=for-the-badge&logo=tailwindcss)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## ✨ Features
+
+- 🔍 **ASN Lookup**: Enter any AS number to get its IP prefixes
+- 📋 **Copy to Clipboard**: Click any IP to copy it instantly
+- 📥 **Export Options**: Download data as JSON or CSV
+- 🎨 **Premium UI**: Modern glassmorphism design with dark theme
+- ⚡ **Free API**: Uses BGPView - no API key needed!
+- 📱 **Responsive**: Works on desktop, tablet, and mobile
+- 🌈 **Animated**: Smooth transitions and loading states
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Node.js 18+ installed
+- **No API key required!** (BGPView is free)
+
+### Installation
+
+1. **Navigate to the project**:
+   ```bash
+   cd E:\asnblocker
+   ```
+
+2. **Install dependencies** (already done):
+   ```bash
+   npm install
+   ```
+
+3. **Start development server**:
+   ```bash
+   npm run dev
+   ```
+
+4. **Open browser**:
+   - Navigate to [http://localhost:3001](http://localhost:3001)
+
+## 📖 Usage
+
+1. Enter an AS Number (e.g., `AS15169` or `15169`)
+2. Click "Get IP Prefixes"
+3. View IPv4 and IPv6 prefixes
+4. Click any prefix to copy it
+5. Export data as JSON or CSV
+
+### Example AS Numbers
+
+- **AS15169** - Google LLC
+- **AS13335** - Cloudflare Inc.
+- **AS8075** - Microsoft Corporation
+- **AS16509** - Amazon.com Inc.
+
+## 🏗️ Project Structure
+
+```
+asnblocker/
+├── app/
+│   ├── api/asn/route.ts      # API route handler (BGPView)
+│   ├── components/
+│   │   └── IpList.tsx         # Results display component
+│   ├── globals.css            # Global styles
+│   ├── layout.tsx             # Root layout
+│   └── page.tsx               # Main page
+├── types/
+│   └── ipinfo.ts              # TypeScript types
+└── package.json               # Dependencies
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🎨 Design
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Glassmorphism**: Frosted glass effect cards
+- **Dark Theme**: Modern dark color scheme
+- **Gradients**: Vibrant indigo, purple, and pink
+- **Animations**: Smooth fade-in and hover effects
+- **Typography**: Inter font from Google Fonts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🔧 Tech Stack
 
-## Learn More
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS + Custom CSS
+- **API**: BGPView API (free, no key required)
+- **Fonts**: Inter (Google Fonts)
 
-To learn more about Next.js, take a look at the following resources:
+## 📝 API Integration
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The application uses the **BGPView API** endpoints:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### ASN Information
+```
+GET https://api.bgpview.io/asn/{asn}
+```
 
-## Deploy on Vercel
+### IP Prefixes
+```
+GET https://api.bgpview.io/asn/{asn}/prefixes
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Benefits**:
+- ✅ Completely free
+- ✅ No API key required
+- ✅ No rate limits for reasonable use
+- ✅ Comprehensive BGP data
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🛠️ Development
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+### Start Production Server
+
+```bash
+npm start
+```
+
+### Lint Code
+
+```bash
+npm run lint
+```
+
+## 🔄 Migration from IPInfo
+
+This project was originally built for IPInfo API but has been migrated to BGPView API because:
+- IPInfo's ASN endpoint requires a paid plan
+- BGPView provides the same data for free
+- No API key configuration needed
+
+## 📄 License
+
+This project is open source and available under the MIT License.
+
+## 🙏 Acknowledgments
+
+- [BGPView](https://bgpview.io) for the free ASN API
+- [Next.js](https://nextjs.org) for the framework
+- [Tailwind CSS](https://tailwindcss.com) for styling utilities
+
+## 📞 Support
+
+For issues or questions about the BGPView API, visit [bgpview.io](https://bgpview.io).
+
+---
+
+**Built with ❤️ using Next.js and BGPView API**
